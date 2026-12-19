@@ -9,7 +9,7 @@
 | AMMAR HANI MOHAMMAD ALBDOUR | 2210205549 |
 | ABDALLAH ALZOABI | 2110205556 |
 
-**Hosted application:** `https://TODO`  **DOI:** `TODO (Zenodo badge)`
+**Hosted application:** `https://TODO`  **DOI:** `TODO (https://zenodo.org/badge/DOI/10.5281/zenodo.25427743.svg)](https://doi.org/10.5281/zenodo.25427743)
 
 The system estimates land value (TL/m²) in **Silivri, İstanbul** from "Satılık Arsa"
 listings, remote-sensing features and accessibility features (OpenStreetMap).

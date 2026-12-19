@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ cfg.project_title }}</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/leaflet/leaflet.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="page-{{ page }}">
+<header>
+  <div class="brand">
+    <h1>{{ cfg.project_title }}</h1>
+    <p class="who">
+      <span>{{ cfg.course }}</span> ·
+      <span><b>Group:</b> {% for m in cfg.members %}{{ m.name }} ({{ m.number }}){% if not loop.last %}, {% endif %}{% endfor %}</span> ·
+      <span><b>Supervisor:</b> {{ cfg.supervisor }}</span>
+    </p>
+  </div>
+  <nav>
+    <a href="{{ url_for('index') }}" class="{{ 'on' if page == 'map' }}">Map</a>
+    <a href="{{ url_for('data_page') }}" class="{{ 'on' if page == 'data' }}">Data &amp; model</a>
+    <a href="{{ url_for('about') }}" class="{{ 'on' if page == 'about' }}">Method</a>
+  </nav>
+</header>
+{% if is_demo %}<div class="demo">DEMO MODE — synthetic test data, not real listings. Do not use or submit these results.</div>{% endif %}
+<div class="note">Guidance only — the values shown are model estimates from asking prices and are <b>not an official appraisal</b> by a licensed valuation expert.
+  {% if model %}<span class="ver">Model v{{ model.version }} · {{ model.model }} · {{ model.date }} · {{ cfg.study_area.name }}</span>{% endif %}</div>
+<main>{% block main %}{% endblock %}</main>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="doc">
+  <h2>Upload new listings and update the model</h2>
+  <p>Upload a <b>CSV</b> or <b>GeoJSON</b> (points) file that follows the template. The file is checked first
+     (columns, numbers, dates, coordinates inside the study area). If it is valid you can retrain the model:
+     the features of the new points are computed from the local layers, the model is trained again, and the
+     value map, price index and accuracy are updated.</p>
+  <p><a class="btn" href="/api/template.csv">Download CSV template</a></p>
+  <table class="t">
+    <tr><th>Column</th><th>Required</th><th>Format</th></tr>
+    <tr><td>ilan_tarihi</td><td>yes</td><td>YYYY-MM-DD</td></tr>
+    <tr><td>imar_durumu</td><td>yes</td><td>text, e.g. Konut, Ticari, Tarla</td></tr>
+    <tr><td>area_m2</td><td>yes</td><td>number &gt; 0</td></tr>
+    <tr><td>fiyat_tl</td><td>yes</td><td>number &gt; 0 (asking price in TL)</td></tr>
+    <tr><td>latitude, longitude</td><td>yes</td><td>WGS84 decimal degrees, inside {{ cfg.study_area.name }} (GeoJSON: taken from the point geometry)</td></tr>
+    <tr><td>emsal, gabari, tapu_durumu</td><td>no</td><td>number, number (m), text</td></tr>
+  </table>
+  <p class="hint">Do not include seller names or phone numbers — such columns are rejected.</p>
+  <form id="up">
+    <input type="file" id="file" accept=".csv,.geojson,.json" required>
+    <button type="button" id="btn-validate">1 · Validate file</button>
+    <button type="button" id="btn-retrain" class="primary" disabled>2 · Add data &amp; retrain model</button>
+  </form>
+  <div id="up-result"></div>
+
+  <h2>Model versions</h2>
+  <table class="t">
+    <tr><th>Version</th><th>Date</th><th>Model</th><th>Listings</th><th>R² (spatial CV)</th><th>RMSE (TL/m²)</th><th>Note</th></tr>
+    {% for v in versions %}
+    <tr><td>v{{ v.version }}</td><td>{{ v.date }}</td><td>{{ v.model }}</td><td>{{ v.n_listings }}</td>
+        <td>{{ '%.3f'|format(v.cv.r2) }}</td><td>{{ '{:,.0f}'.format(v.cv.rmse) }}</td><td>{{ v.note }}</td></tr>
+    {% endfor %}
+  </table>
+  <h2>Downloads</h2>
+  <p><a class="btn" href="/api/download/valuation.csv">Valuation results (CSV)</a>
+     <a class="btn" href="/api/download/value_map.tif">Value map (GeoTIFF)</a>
+     <a class="btn" href="/api/download/value_map.png">Value map (PNG)</a></p>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='upload.js') }}"></script>{% endblock %}

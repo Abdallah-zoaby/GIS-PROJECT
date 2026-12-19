@@ -1,0 +1,7 @@
+model,setting,r2,rmse,mae,params
+RandomForest,default,0.4661,5574.2,3057.7,{}
+RandomForest,tuned,0.4668,5570.3,3059.8,"{""n_estimators"": 400, ""min_samples_leaf"": 2, ""max_features"": 0.8, ""max_depth"": 6}"
+XGBoost,default,0.4119,5850.0,3118.3,{}
+XGBoost,tuned,0.5683,5012.1,2702.2,"{""subsample"": 0.7, ""reg_lambda"": 0.5, ""n_estimators"": 400, ""min_child_weight"": 6, ""max_depth"": 6, ""learning_rate"": 0.02, ""colsample_bytree"": 1.0}"
+LightGBM,default,0.5408,5169.8,2807.5,{}
+LightGBM,tuned,0.5872,4901.5,2712.1,"{""subsample_freq"": 1, ""subsample"": 1.0, ""reg_lambda"": 1, ""num_leaves"": 31, ""n_estimators"": 200, ""min_child_samples"": 5, ""learning_rate"": 0.1, ""colsample_bytree"": 0.7}"

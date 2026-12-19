@@ -1,0 +1,40 @@
+{
+  "project_title": "A GIS and ML-Based Land Parcel Valuation System for Decision Support",
+  "course": "CME434 Geographic Information Systems - Department of Computer Engineering, Karabük University",
+  "supervisor": "Dr. Öğr. Üyesi Sohaib K. M. Abujayyab",
+  "members": [
+    {
+      "name": "ABDELRAHMAN ELSAYED AHEMD ELHADI ABDELRHMAN",
+      "number": "2110205535"
+    },
+    {
+      "name": "AMMAR HANI MOHAMMAD ALBDOUR",
+      "number": "2210205549"
+    },
+    {
+      "name": "ABDALLAH ALZOABI",
+      "number": "2110205556"
+    }
+  ],
+  "study_area": {
+    "name": "Silivri, İstanbul",
+    "bbox": [28.0, 41.03, 28.45, 41.35],
+    "center": [41.0733, 28.2464],
+    "utm_epsg": 32635
+  },
+  "raster_bands": [
+    "ndvi",
+    "ndbi",
+    "mndwi",
+    "viirs",
+    "elevation",
+    "slope",
+    "landcover",
+    "builtup_share",
+    "builtup_change"
+  ],
+  "buffer_m": 100,
+  "grid_resolution_m": 100,
+  "fair_band": 0.15,
+  "collection_period": "2026-12-17 to 2026-12-17"
+}

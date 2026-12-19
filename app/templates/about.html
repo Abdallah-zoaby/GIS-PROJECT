@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="doc">
+  <h2>What this system does</h2>
+  <p>It estimates land value (TL/m²) in <b>{{ cfg.study_area.name }}</b> from manually collected “Satılık Arsa”
+     listings ({{ cfg.collection_period }}), remote-sensing features prepared in Google Earth Engine and
+     accessibility features from OpenStreetMap. It helps land buyers, appraisers, municipalities and planners to
+     judge whether an asking price is fair and to explore “what-if” scenarios.</p>
+  <h2>Features used by the model ({{ features|length }})</h2>
+  <p class="mono">{{ features|join(', ') }}</p>
+  <p>All raster and vector layers are stored on this server; every prediction is computed locally, with no
+     calls to Google Earth Engine, Google Maps or any other external service. The online basemap is optional.</p>
+  {% if moran %}
+  <h2>Spatial autocorrelation</h2>
+  <p>Global Moran's I of log(TL/m²) = <b>{{ moran.morans_I }}</b> (z = {{ moran.z_score }}, p = {{ moran.p_value }}; {{ moran.weights }}).</p>
+  {% endif %}
+  {% if rows %}
+  <h2>Model comparison (spatial block cross-validation)</h2>
+  <table class="t">
+    <tr><th>Model</th><th>Hyper-parameters</th><th>R²</th><th>RMSE (TL/m²)</th><th>MAE (TL/m²)</th></tr>
+    {% for r in rows %}<tr><td>{{ r.model }}</td><td>{{ r.setting }}</td><td>{{ '%.3f'|format(r.r2) }}</td>
+      <td>{{ '{:,.0f}'.format(r.rmse) }}</td><td>{{ '{:,.0f}'.format(r.mae) }}</td></tr>{% endfor %}
+  </table>
+  {% endif %}
+  <h2>How to read the results</h2>
+  <ul>
+    <li><b>Fair-price check:</b> asking price per m² compared with the predicted value —
+        more than {{ (cfg.fair_band*100)|int }}% below = <i>underpriced</i>, within ±{{ (cfg.fair_band*100)|int }}% = <i>fair</i>,
+        more than {{ (cfg.fair_band*100)|int }}% above = <i>overpriced</i>.</li>
+    <li><b>Price index:</b> predicted TL/m² of a grid cell divided by the study-area median × 100 (median = 100).</li>
+    <li>Values for the listing points on the map are out-of-fold predictions (each listing is predicted by a model that did not see it).</li>
+  </ul>
+  <h2>Disclaimer</h2>
+  <p>The results are for guidance only. They are based on asking prices, not on sale prices, and are not an
+     official appraisal by a licensed valuation expert.</p>
+</div>
+{% endblock %}

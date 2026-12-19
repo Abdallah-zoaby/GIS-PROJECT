@@ -1,0 +1,18 @@
+{
+  "downloaded_on": "2026-12-17",
+  "source": "OpenStreetMap (Overpass API)",
+  "bbox": [
+    28.0,
+    41.03,
+    28.45,
+    41.35
+  ],
+  "layers": {
+    "main_roads": 1936,
+    "transit": 722,
+    "schools": 211,
+    "hospitals": 61,
+    "parks": 473,
+    "water": 292
+  }
+}

@@ -1,0 +1,34 @@
+"""End-to-end smoke test of the web API (run after the pipeline):  python tests/smoke_test.py"""
+import io
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from app.app import S, app  # noqa: E402
+
+c = app.test_client()
+for url in ("/", "/data", "/about", "/api/meta", "/api/listings?vclass=underpriced&budget=5000000",
+            "/overlay/value.png", "/overlay/index.png", "/api/download/valuation.csv", "/api/template.csv"):
+    r = c.get(url)
+    assert r.status_code == 200, (url, r.status_code)
+row = S["data"].iloc[0]
+lat, lon = float(row.latitude), float(row.longitude)
+r = c.post("/api/predict", json={"lat": lat, "lon": lon, "area_m2": 500, "asking_price": 3_000_000}).get_json()
+print("predict:", r["pred_tl_m2"], r["value_class"], r["diff_pct"])
+r = c.post("/api/scenario", json={"lat": lat, "lon": lon, "new_emsal": 2.0,
+                                  "new_poi": {"kind": "transit", "lat": lat + 0.002, "lon": lon}}).get_json()
+print("scenario:", r)
+assert c.post("/api/predict", json={"lat": 0, "lon": 0}).status_code == 400
+bad = "ilan_tarihi,imar_durumu,area_m2,fiyat_tl,latitude,longitude\n2026-12-01,Konut,abc,100,10,10\n"
+r = c.post("/api/upload", data={"file": (io.BytesIO(bad.encode()), "bad.csv")})
+print("bad upload:", r.status_code, r.get_json()["errors"])
+assert r.status_code == 400
+good = "ilan_tarihi,imar_durumu,area_m2,fiyat_tl,latitude,longitude,emsal\n" + "".join(
+    f"2026-12-10,Konut,{400 + i * 10},{2_000_000 + i * 50_000},{lat + i * 0.001:.6f},{lon + i * 0.001:.6f},1.0\n"
+    for i in range(5))
+r = c.post("/api/upload", data={"file": (io.BytesIO(good.encode()), "new.csv")})
+assert r.status_code == 200, r.get_json()
+r = c.post("/api/upload?retrain=1", data={"file": (io.BytesIO(good.encode()), "new.csv")}).get_json()
+print("retrain:", r["before"], "->", r["after"])
+assert r["after"]["version"] == r["before"]["version"] + 1 and r["after"]["n"] == r["before"]["n"] + 5
+print("ALL OK")

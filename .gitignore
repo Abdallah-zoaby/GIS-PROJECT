@@ -1,0 +1,9 @@
+# Raw listings (İlan No + URLs) must NOT be published - see project rules
+data/private/*
+!data/private/listings_template.csv
+!data/private/README.md
+demo_data/
+__pycache__/
+*.pyc
+.venv/
+.env

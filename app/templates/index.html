@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block main %}
+<aside>
+  <div class="tabs" role="tablist">
+    <button class="on" data-tab="value">Value &amp; fair price</button>
+    <button data-tab="search">Search</button>
+    <button data-tab="scenario">Scenarios</button>
+  </div>
+
+  <section id="tab-value" class="tab on">
+    <p class="hint">Click anywhere on the map, or click a listing point, to see the predicted value.</p>
+    <div class="grid2">
+      <label>Latitude<input id="lat" type="number" step="any"></label>
+      <label>Longitude<input id="lon" type="number" step="any"></label>
+      <label>Area (m²)<input id="area" type="number" min="1"></label>
+      <label>İmar durumu<select id="imar"></select></label>
+      <label>Emsal (Kaks)<input id="emsal" type="number" step="0.05" min="0"></label>
+      <label>Gabari (m)<input id="gabari" type="number" step="0.5" min="0"></label>
+      <label>Tapu durumu<select id="tapu"></select></label>
+      <label>Asking price (TL)<input id="asking" type="number" min="0" placeholder="optional"></label>
+    </div>
+    <button id="btn-predict" class="primary">Estimate value / check price</button>
+    <div id="result" class="card" hidden></div>
+  </section>
+
+  <section id="tab-search" class="tab">
+    <div class="grid2">
+      <label>Budget, max (TL)<input id="s-budget" type="number" min="0"></label>
+      <label>İmar durumu<select id="s-imar"><option value="">Any</option></select></label>
+      <label>Area min (m²)<input id="s-min" type="number" min="0"></label>
+      <label>Area max (m²)<input id="s-max" type="number" min="0"></label>
+      <label>Value class<select id="s-class"><option value="">Any</option><option value="underpriced">Underpriced</option><option value="fair">Fair</option><option value="overpriced">Overpriced</option></select></label>
+    </div>
+    <button id="btn-search" class="primary">Search &amp; filter the map</button>
+    <button id="btn-reset">Reset</button>
+    <p id="s-count" class="hint"></p>
+    <ol id="s-list"></ol>
+  </section>
+
+  <section id="tab-scenario" class="tab">
+    <p class="hint">Uses the location and ad details from the first tab. Change one or more things and compare.</p>
+    <div class="grid2">
+      <label>New emsal<input id="sc-emsal" type="number" step="0.05" min="0" placeholder="no change"></label>
+      <label>New imar<select id="sc-imar"><option value="">No change</option></select></label>
+      <label>Add a new facility<select id="sc-kind"><option value="">None</option><option value="transit">Metro / transit station</option><option value="park">Park</option><option value="school">School</option><option value="hospital">Hospital</option></select></label>
+      <label>Facility location<button id="btn-pick" type="button">Pick on map</button></label>
+    </div>
+    <p id="sc-poi" class="hint">No facility location selected.</p>
+    <button id="btn-scenario" class="primary">Run scenario</button>
+    <div id="sc-result" class="card" hidden></div>
+  </section>
+
+  <div class="downloads">
+    <b>Download:</b>
+    <a href="/api/download/valuation.csv">Valuation results (CSV)</a>
+    <a href="/api/download/value_map.tif">Value map (GeoTIFF)</a>
+    <a href="/api/download/value_map.png">Value map (PNG)</a>
+  </div>
+</aside>
+<div id="mapwrap">
+  <div id="map"></div>
+  <div id="legend"></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/leaflet/leaflet.js') }}"></script>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,25 @@
+[
+  {
+    "version": 1,
+    "date": "2026-12-17 13:35",
+    "model": "LightGBM",
+    "params": {
+      "subsample_freq": 1,
+      "subsample": 1.0,
+      "reg_lambda": 1,
+      "num_leaves": 31,
+      "n_estimators": 200,
+      "min_child_samples": 5,
+      "learning_rate": 0.1,
+      "colsample_bytree": 0.7
+    },
+    "n_listings": 320,
+    "cv": {
+      "r2": 0.5872,
+      "rmse": 4901.5,
+      "mae": 2712.1
+    },
+    "note": "initial training",
+    "file": "model_v1.joblib"
+  }
+]

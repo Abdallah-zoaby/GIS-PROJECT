@@ -9,7 +9,7 @@
 | AMMAR HANI MOHAMMAD ALBDOUR | 2210205549 |
 | ABDALLAH ALZOABI | 2110205556 |
 
-**Hosted application:** `https://TODO`  **DOI:** `TODO [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25427743.svg)](https://doi.org/10.5281/zenodo.25427743)
+**Hosted application:** `[https://gis-project-mo6v.onrender.com](https://gis-project-mo6v.onrender.com) **DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25427743.svg)](https://doi.org/10.5281/zenodo.25427743)`  **DOI:** `TODO [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25427743.svg)](https://doi.org/10.5281/zenodo.25427743)
 
 
 The system estimates land value (TL/m²) in **Silivri, İstanbul** from "Satılık Arsa"

@@ -2,12 +2,20 @@
 {% block main %}
 <div class="doc">
   <h2>What this system does</h2>
-  <p>It estimates land value (TL/m²) in <b>{{ cfg.study_area.name }}</b> from manually collected “Satılık Arsa”
-     listings ({{ cfg.collection_period }}), remote-sensing features prepared in Google Earth Engine and
-     accessibility features from OpenStreetMap. It helps land buyers, appraisers, municipalities and planners to
+  <p>It estimates land value (TL/m²) in <b>{{ cfg.study_area.name }}</b> from “Satılık Arsa”
+     listings ({{ cfg.collection_period }}), remote-sensing features and accessibility features from
+     OpenStreetMap. It helps land buyers, appraisers, municipalities and planners to
      judge whether an asking price is fair and to explore “what-if” scenarios.</p>
   <h2>Features used by the model ({{ features|length }})</h2>
+  {% if dictionary %}
+  <table class="t">
+    <tr><th>Feature</th><th>Unit</th><th>Description</th><th>Source / resolution</th><th>Date of data</th></tr>
+    {% for d in dictionary %}<tr><td class="code">{{ d.name }}</td><td>{{ d.unit }}</td><td>{{ d.description }}</td>
+      <td>{{ d.source }}</td><td>{{ d.date }}</td></tr>{% endfor %}
+  </table>
+  {% else %}
   <p class="mono">{{ features|join(', ') }}</p>
+  {% endif %}
   <p>All raster and vector layers are stored on this server; every prediction is computed locally, with no
      calls to Google Earth Engine, Google Maps or any other external service. The online basemap is optional.</p>
   {% if moran %}
@@ -30,6 +38,16 @@
     <li><b>Price index:</b> predicted TL/m² of a grid cell divided by the study-area median × 100 (median = 100).</li>
     <li>Values for the listing points on the map are out-of-fold predictions (each listing is predicted by a model that did not see it).</li>
   </ul>
+  <h2>Project team</h2>
+  <table class="t">
+    <tr><th>Group member</th><th>Student number</th></tr>
+    {% for m in cfg.members %}<tr><td>{{ m.name }}</td><td>{{ m.number }}</td></tr>{% endfor %}
+  </table>
+  <p><b>Supervisor:</b> {{ cfg.supervisor }}<br>{{ cfg.course }}</p>
+  {% if cfg.links %}
+  <p><a class="btn" href="{{ cfg.links.repository }}">Source code (GitHub)</a>
+     <a class="btn" href="{{ cfg.links.doi }}">Archived release (Zenodo DOI)</a></p>
+  {% endif %}
   <h2>Disclaimer</h2>
   <p>The results are for guidance only. They are based on asking prices, not on sale prices, and are not an
      official appraisal by a licensed valuation expert.</p>

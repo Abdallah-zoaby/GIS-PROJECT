@@ -36,5 +36,10 @@
   "buffer_m": 100,
   "grid_resolution_m": 100,
   "fair_band": 0.15,
-  "collection_period": "2026-12-17 to 2026-12-17"
+  "collection_period": "2026-12-17 to 2026-12-17",
+  "links": {
+    "repository": "https://github.com/Abdallah-zoaby/GIS-PROJECT",
+    "doi": "https://doi.org/10.5281/zenodo.25427743",
+    "application": "https://gis-project-mo6v.onrender.com"
+  }
 }

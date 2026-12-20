@@ -11,6 +11,9 @@ for url in ("/", "/data", "/about", "/api/meta", "/api/listings?vclass=underpric
             "/overlay/value.png", "/overlay/index.png", "/api/download/valuation.csv", "/api/template.csv"):
     r = c.get(url)
     assert r.status_code == 200, (url, r.status_code)
+about = c.get("/about").get_data(as_text=True)
+assert "dist_water_m" in about and "Source / resolution" in about      # data dictionary is shown
+assert "Project team" in about and "Student number" in about
 row = S["data"].iloc[0]
 lat, lon = float(row.latitude), float(row.longitude)
 r = c.post("/api/predict", json={"lat": lat, "lon": lon, "area_m2": 500, "asking_price": 3_000_000}).get_json()

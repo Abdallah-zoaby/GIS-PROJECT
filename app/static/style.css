@@ -55,6 +55,7 @@ button.armed{background:#fff3cd;border-color:#d9a400}
 .t{border-collapse:collapse;width:100%;background:#fff;font-size:13px}
 .t th,.t td{border:1px solid var(--line);padding:6px 9px;text-align:left}
 .t th{background:#eef2f5}
+.t td.code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;white-space:nowrap}
 .mono{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 10px}
 #up{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
 #up input{width:auto;flex:1;min-width:220px}

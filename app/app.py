@@ -104,7 +104,21 @@ def about():
     table = (OUT / "model_comparison.csv")
     rows = pd.read_csv(table).to_dict("records") if table.exists() else []
     moran = json.loads((OUT / "moran.json").read_text()) if (OUT / "moran.json").exists() else None
-    return render_template("about.html", page="about", rows=rows, moran=moran, features=FEATURES)
+    return render_template("about.html", page="about", rows=rows, moran=moran, features=FEATURES,
+                           dictionary=_feature_dictionary())
+
+
+def _feature_dictionary():
+    """Rows of data/public/data_dictionary.md for the model features (unit, source, date of data)."""
+    path = DATASET_PUBLIC.parent / "data_dictionary.md"
+    if not path.exists():
+        return []
+    out = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) == 5 and cells[0] in FEATURES:
+            out.append(dict(zip(("name", "unit", "description", "source", "date"), cells)))
+    return out
 
 
 # ------------------------------------------------------------------ API

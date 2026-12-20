@@ -23,6 +23,7 @@ DIST_LAYERS = {"dist_main_road_m": "main_roads", "dist_transit_m": "transit",
                "dist_park_m": "parks", "dist_water_m": "water"}
 DIST = ["dist_center_m"] + list(DIST_LAYERS)
 CAT = AD_CAT + RS_CAT
+WATER_CLASS = 80                                # ESA WorldCover: permanent water (sea, lakes)
 FEATURES = AD_NUM + AD_CAT + RS + DIST          # 21 features
 
 
@@ -101,6 +102,11 @@ class FeatureEngine:
                 d = np.fmin(d, np.hypot(x - ex, y - ey))
             out[feat] = d
         return pd.DataFrame(out)
+
+    def on_water(self, lon, lat):
+        """True where the point falls on permanent water - no land value is predicted there."""
+        lc = self.raster_features(lon, lat)["landcover"].to_numpy()
+        return lc == WATER_CLASS
 
     def compute(self, lon, lat, extra=None):
         lon, lat = np.atleast_1d(lon), np.atleast_1d(lat)

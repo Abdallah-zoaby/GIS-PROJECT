@@ -73,11 +73,18 @@ def _inside(lat, lon):
     return lat is not None and lon is not None and w <= lon <= e and s <= lat <= n
 
 
+WATER_MSG = "This location is on water (sea or lake) - choose a point on land."
+
+
 def _predict_point(lat, lon, ad, extra=None):
     f = S["engine"].compute([lon], [lat], extra).assign(**ad)
     if f["ndvi"].isna().all():
         return None, None
     return float(predict(S["pipe"], f)[0]), f
+
+
+def _on_water(lat, lon):
+    return bool(S["engine"].on_water([lon], [lat])[0])
 
 
 # ------------------------------------------------------------------ pages
@@ -136,6 +143,8 @@ def api_predict():
     lat, lon = _f(p.get("lat")), _f(p.get("lon"))
     if not _inside(lat, lon):
         return jsonify({"error": "The location is outside the study area."}), 400
+    if _on_water(lat, lon):
+        return jsonify({"error": WATER_MSG}), 400
     ad = _ad(p)
     pred, f = _predict_point(lat, lon, ad)
     if pred is None:
@@ -159,6 +168,8 @@ def api_scenario():
     lat, lon = _f(p.get("lat")), _f(p.get("lon"))
     if not _inside(lat, lon):
         return jsonify({"error": "The location is outside the study area."}), 400
+    if _on_water(lat, lon):
+        return jsonify({"error": WATER_MSG}), 400
     ad = _ad(p)
     base, _ = _predict_point(lat, lon, ad)
     if base is None:
@@ -230,6 +241,11 @@ def api_upload():
     if nodata.any():
         return jsonify({"ok": False, "errors": [
             f"{int(nodata.sum())} point(s) fall outside the mapped feature layers - check the coordinates."]}), 400
+    wet = S["engine"].on_water(clean.longitude.to_numpy(), clean.latitude.to_numpy())
+    if wet.any():
+        rows = ", ".join(str(int(i) + 2) for i in clean.index[wet][:12])
+        return jsonify({"ok": False, "errors": [
+            f"{int(wet.sum())} point(s) are on water (sea or lake), row(s) {rows} - check the coordinates."]}), 400
     if request.args.get("retrain") != "1":
         return jsonify({"ok": True, "rows": int(len(clean)), "message": "File is valid.",
                         "preview": json.loads(clean.head(5).to_json(orient="records"))})

@@ -15,10 +15,8 @@ def _mpl():
     return matplotlib, plt
 
 from .config import BBOX, CENTER, CFG, OUT  # noqa: E402
+from .features import WATER_CLASS  # noqa: E402
 from .modeling import TARGET, predict  # noqa: E402
-
-
-WATER_CLASS = 80
 
 
 def typical_ad(df):

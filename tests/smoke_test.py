@@ -21,6 +21,7 @@ print("predict:", r["pred_tl_m2"], r["value_class"], r["diff_pct"])
 r = c.post("/api/scenario", json={"lat": lat, "lon": lon, "new_emsal": 2.0,
                                   "new_poi": {"kind": "transit", "lat": lat + 0.002, "lon": lon}}).get_json()
 print("scenario:", r)
+assert r["notes"] and r["notes"][0]["code"] == "emsal_no_effect", r["notes"]      # emsal is almost never stated
 csv = c.get("/api/listings.csv?imar=Tarla&budget=3000000")
 lines = csv.get_data(as_text=True).strip().splitlines()
 assert csv.status_code == 200 and lines[0].lstrip("\ufeff").startswith("pid,") and len(lines) > 1

@@ -39,6 +39,7 @@ button.armed{background:#fff3cd;border-color:#d9a400}
 .badge{display:inline-block;padding:3px 10px;border-radius:99px;color:#fff;font-weight:650;font-size:12.5px;text-transform:capitalize}
 .underpriced{background:var(--under)}.fair{background:var(--fair)}.overpriced{background:var(--over)}
 .err{color:#a3271c;font-weight:600}
+.warn{background:#fff7dd;border:1px solid #ecd98f;border-radius:6px;padding:7px 9px;font-size:12.5px;margin:8px 0 0}
 #s-download{margin-bottom:8px;font-size:12.5px}
 [hidden]{display:none!important}
 .up{color:var(--under)}.down{color:var(--over)}

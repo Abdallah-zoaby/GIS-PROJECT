@@ -144,7 +144,8 @@ async function runScenario() {
       <dl class="kv"><dt>Now</dt><dd>${fmt(r.base_tl_m2)} TL/m² · ${fmt(r.base_total_tl)} TL</dd>
       <dt>Scenario</dt><dd>${fmt(r.scenario_tl_m2)} TL/m² · ${fmt(r.scenario_total_tl)} TL</dd>
       ${r.listings_affected != null ? `<dt>Existing listings affected</dt><dd>${r.listings_affected} (mean ${r.listings_mean_change_pct > 0 ? '+' : ''}${r.listings_mean_change_pct}%)</dd>` : ''}</dl>
-      <p class="hint" style="margin-bottom:0">Changes: ${r.changes.join('; ')}</p>`;
+      <p class="hint">Changes: ${r.changes.join('; ')}</p>
+      ${(r.notes || []).map(n => `<p class="warn">${n.text}</p>`).join('')}`;
   } catch (e) { box.innerHTML = `<span class="err">${e.message}</span>`; }
 }
 

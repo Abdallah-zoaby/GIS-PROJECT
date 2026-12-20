@@ -215,7 +215,16 @@ def api_scenario():
     if not changes:
         return jsonify({"error": "Choose at least one change for the scenario."}), 400
     scen, f2 = _predict_point(lat, lon, ad2, extra)
-    out = {"base_tl_m2": round(base), "scenario_tl_m2": round(scen), "changes": changes,
+    notes = []
+    if ad2.get("emsal") != ad.get("emsal"):
+        only_emsal, _ = _predict_point(lat, lon, {**ad, "emsal": ad2["emsal"]})
+        if abs(only_emsal / base - 1) < 0.0005:       # be honest when the model cannot answer the question
+            d = S["data"]
+            notes.append({"code": "emsal_no_effect", "with_emsal": int(d["emsal"].notna().sum()), "total": int(len(d)),
+                          "text": f"Changing emsal alone does not move the estimate: emsal is stated in only "
+                                  f"{int(d['emsal'].notna().sum())} of {len(d)} listings, so the model could not "
+                                  f"learn its effect. Treat emsal scenarios as not informative for this dataset."})
+    out = {"base_tl_m2": round(base), "scenario_tl_m2": round(scen), "changes": changes, "notes": notes,
            "change_pct": round((scen / base - 1) * 100, 1),
            "base_total_tl": round(base * ad["area_m2"]), "scenario_total_tl": round(scen * ad2["area_m2"])}
     if extra:                                            # effect on the existing listings nearby

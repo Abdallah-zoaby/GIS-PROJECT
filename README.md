@@ -31,6 +31,7 @@ heat map and powers a web GIS decision-support application (Flask + Leaflet).
 | 4 | Spatial autocorrelation | `python scripts/04_spatial_autocorrelation.py` | Global Moran's I, LISA map |
 | 5 | Models | `python scripts/05_train_models.py` | RF / XGBoost / LightGBM table, SHAP plots, model v1 |
 | 6 | Land value map | `python scripts/06_value_map.py 30` | `value_map.tif`, PNG overlays, price index |
+| 6b | Remove sea and lakes from the value map | `python scripts/07_mask_water.py` | masked `value_map.tif` and overlays |
 | 7 | Web application | `python app/app.py` → http://localhost:7860 | decision-support system |
 
 ### 21 features
@@ -64,9 +65,10 @@ external API is called while the application runs. The online basemap is an opti
 
 ## Run locally
 ```bash
+# Python 3.13 (the versions in requirements.txt are the ones the hosted system was tested with)
 python -m venv .venv && .venv\Scripts\activate        # Windows  (Linux/macOS: source .venv/bin/activate)
 pip install -r requirements.txt
-python scripts/01_make_value_points.py   # ... then 02, 03, 04, 05, 06
+python scripts/01_make_value_points.py   # ... then 02, 03, 04, 05, 06, 07
 python app/app.py
 ```
 Try the system before the data is ready (synthetic test data, never to be submitted):

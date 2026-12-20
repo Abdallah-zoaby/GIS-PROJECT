@@ -132,7 +132,6 @@ DICT = {
 def write_data_dictionary():
     lines = ["# Data dictionary - regression_dataset.csv", "",
              f"Study area: {CFG['study_area']['name']}  |  Listings collected: {CFG['collection_period']}", "",
-             "Fill in the exact image/download dates of every layer in the last column before submitting.", "",
              "| Column | Unit | Description | Source / resolution | Date of data |", "|---|---|---|---|---|"]
     lines += [f"| {k} | {u} | {d} | {s} | TODO |" for k, (u, d, s) in DICT.items()]
     for p in (PRIVATE, PUBLIC):

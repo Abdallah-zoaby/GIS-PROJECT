@@ -2,8 +2,6 @@
 
 Study area: Silivri, İstanbul  |  Listings collected: 2026-12-17 to 2026-12-17
 
-Fill in the exact image/download dates of every layer in the last column before submitting.
-
 | Column | Unit | Description | Source / resolution | Date of data |
 |---|---|---|---|---|
 | ilan_no | - | Listing number (private, not published) | listing website | 2026-12-17 |

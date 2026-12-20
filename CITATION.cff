@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "A GIS and ML-Based Land Parcel Valuation System for Decision Support"
+type: software
+abstract: >-
+  A web GIS decision-support system that estimates land value (TL/m²) in Silivri, İstanbul from
+  "Satılık Arsa" listings, remote-sensing features and OpenStreetMap accessibility features, using
+  machine-learning models evaluated with spatial block cross-validation. CME434 Geographic
+  Information Systems final project, Department of Computer Engineering, Karabük University.
+  Supervisor: Dr. Öğr. Üyesi Sohaib K. M. Abujayyab.
+authors:
+  - family-names: "Abdelrhman"
+    given-names: "Abdelrahman Elsayed Ahemd Elhadi"
+    affiliation: "Karabük University"
+  - family-names: "Albdour"
+    given-names: "Ammar Hani Mohammad"
+    affiliation: "Karabük University"
+  - family-names: "Alzoabi"
+    given-names: "Abdallah"
+    affiliation: "Karabük University"
+doi: 10.5281/zenodo.25427743
+repository-code: "https://github.com/Abdallah-zoaby/GIS-PROJECT"
+url: "https://gis-project-mo6v.onrender.com"
+keywords:
+  - GIS
+  - land valuation
+  - machine learning
+  - spatial cross-validation
+  - decision support system

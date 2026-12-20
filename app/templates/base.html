@@ -14,20 +14,23 @@
     <h1>{{ cfg.project_title }}</h1>
     <p class="who">
       <span>{{ cfg.course }}</span> ·
-      <span><b>Group:</b> {% for m in cfg.members %}{{ m.name }} ({{ m.number }}){% if not loop.last %}, {% endif %}{% endfor %}</span> ·
-      <span><b>Supervisor:</b> {{ cfg.supervisor }}</span>
+      <span><b data-i18n="who.group">Group:</b> {% for m in cfg.members %}{{ m.name }} ({{ m.number }}){% if not loop.last %}, {% endif %}{% endfor %}</span> ·
+      <span><b data-i18n="who.sup">Supervisor:</b> {{ cfg.supervisor }}</span>
     </p>
   </div>
   <nav>
-    <a href="{{ url_for('index') }}" class="{{ 'on' if page == 'map' }}">Map</a>
-    <a href="{{ url_for('data_page') }}" class="{{ 'on' if page == 'data' }}">Data &amp; model</a>
-    <a href="{{ url_for('about') }}" class="{{ 'on' if page == 'about' }}">Method</a>
+    <a href="{{ url_for('index') }}" class="{{ 'on' if page == 'map' }}" data-i18n="nav.map">Map</a>
+    <a href="{{ url_for('data_page') }}" class="{{ 'on' if page == 'data' }}" data-i18n="nav.data">Data &amp; model</a>
+    <a href="{{ url_for('about') }}" class="{{ 'on' if page == 'about' }}" data-i18n="nav.method">Method</a>
+    <button id="lang" type="button" title="Language / Dil">Türkçe</button>
   </nav>
 </header>
 {% if is_demo %}<div class="demo">DEMO MODE — synthetic test data, not real listings. Do not use or submit these results.</div>{% endif %}
-<div class="note">Guidance only — the values shown are model estimates from asking prices and are <b>not an official appraisal</b> by a licensed valuation expert.
+<div class="note"><span data-i18n="note">Guidance only — the values shown are model estimates from asking prices and are <b>not an official appraisal</b> by a licensed valuation expert.</span>
   {% if model %}<span class="ver">Model v{{ model.version }} · {{ model.model }} · {{ model.date }} · {{ cfg.study_area.name }}</span>{% endif %}</div>
 <main>{% block main %}{% endblock %}</main>
+<script>window.PV = {{ {"area": cfg.study_area.name, "period": cfg.collection_period, "band": (cfg.fair_band * 100)|int, "nfeat": nfeat}|tojson }};</script>
+<script src="{{ url_for('static', filename='i18n.js') }}"></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

@@ -45,7 +45,7 @@ def load_state(engine=None):
 
 @app.context_processor
 def inject():
-    return {"cfg": CFG, "is_demo": IS_DEMO, "model": S.get("model")}
+    return {"cfg": CFG, "is_demo": IS_DEMO, "model": S.get("model"), "nfeat": len(FEATURES)}
 
 
 def _f(v):

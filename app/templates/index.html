@@ -2,60 +2,60 @@
 {% block main %}
 <aside>
   <div class="tabs" role="tablist">
-    <button class="on" data-tab="value">Value &amp; fair price</button>
-    <button data-tab="search">Search</button>
-    <button data-tab="scenario">Scenarios</button>
+    <button class="on" data-tab="value" data-i18n="tab.value">Value &amp; fair price</button>
+    <button data-tab="search" data-i18n="tab.search">Search</button>
+    <button data-tab="scenario" data-i18n="tab.scenario">Scenarios</button>
   </div>
 
   <section id="tab-value" class="tab on">
-    <p class="hint">Click anywhere on the map, or click a listing point, to see the predicted value.</p>
+    <p class="hint" data-i18n="hint.click">Click anywhere on the map, or click a listing point, to see the predicted value.</p>
     <div class="grid2">
-      <label>Latitude<input id="lat" type="number" step="any"></label>
-      <label>Longitude<input id="lon" type="number" step="any"></label>
-      <label>Area (m²)<input id="area" type="number" min="1"></label>
-      <label>İmar durumu<select id="imar"></select></label>
-      <label>Emsal (Kaks)<input id="emsal" type="number" step="0.05" min="0"></label>
-      <label>Gabari (m)<input id="gabari" type="number" step="0.5" min="0"></label>
-      <label>Tapu durumu<select id="tapu"></select></label>
-      <label>Asking price (TL)<input id="asking" type="number" min="0" placeholder="optional"></label>
+      <label><span data-i18n="f.lat">Latitude</span><input id="lat" type="number" step="any"></label>
+      <label><span data-i18n="f.lon">Longitude</span><input id="lon" type="number" step="any"></label>
+      <label><span data-i18n="f.area">Area (m²)</span><input id="area" type="number" min="1"></label>
+      <label><span data-i18n="f.imar">İmar durumu</span><select id="imar"></select></label>
+      <label><span data-i18n="f.emsal">Emsal (Kaks)</span><input id="emsal" type="number" step="0.05" min="0"></label>
+      <label><span data-i18n="f.gabari">Gabari (m)</span><input id="gabari" type="number" step="0.5" min="0"></label>
+      <label><span data-i18n="f.tapu">Tapu durumu</span><select id="tapu"></select></label>
+      <label><span data-i18n="f.asking">Asking price (TL)</span><input id="asking" type="number" min="0" placeholder="optional" data-i18n-ph="ph.optional"></label>
     </div>
-    <button id="btn-predict" class="primary">Estimate value / check price</button>
+    <button id="btn-predict" class="primary" data-i18n="btn.predict">Estimate value / check price</button>
     <div id="result" class="card" hidden></div>
   </section>
 
   <section id="tab-search" class="tab">
     <div class="grid2">
-      <label>Budget, max (TL)<input id="s-budget" type="number" min="0"></label>
-      <label>İmar durumu<select id="s-imar"><option value="">Any</option></select></label>
-      <label>Area min (m²)<input id="s-min" type="number" min="0"></label>
-      <label>Area max (m²)<input id="s-max" type="number" min="0"></label>
-      <label>Value class<select id="s-class"><option value="">Any</option><option value="underpriced">Underpriced</option><option value="fair">Fair</option><option value="overpriced">Overpriced</option></select></label>
+      <label><span data-i18n="s.budget">Budget, max (TL)</span><input id="s-budget" type="number" min="0"></label>
+      <label><span data-i18n="f.imar">İmar durumu</span><select id="s-imar"><option value="" data-i18n="opt.any">Any</option></select></label>
+      <label><span data-i18n="s.min">Area min (m²)</span><input id="s-min" type="number" min="0"></label>
+      <label><span data-i18n="s.max">Area max (m²)</span><input id="s-max" type="number" min="0"></label>
+      <label><span data-i18n="s.class">Value class</span><select id="s-class"><option value="" data-i18n="opt.any">Any</option><option value="underpriced" data-i18n="underpriced">Underpriced</option><option value="fair" data-i18n="fair">Fair</option><option value="overpriced" data-i18n="overpriced">Overpriced</option></select></label>
     </div>
-    <button id="btn-search" class="primary">Search &amp; filter the map</button>
-    <button id="btn-reset">Reset</button>
+    <button id="btn-search" class="primary" data-i18n="btn.search">Search &amp; filter the map</button>
+    <button id="btn-reset" data-i18n="btn.reset">Reset</button>
     <p id="s-count" class="hint"></p>
-    <a id="s-download" class="btn" href="/api/listings.csv" hidden>Download these results (CSV)</a>
+    <a id="s-download" class="btn" href="/api/listings.csv" hidden data-i18n="btn.dlsearch">Download these results (CSV)</a>
     <ol id="s-list"></ol>
   </section>
 
   <section id="tab-scenario" class="tab">
-    <p class="hint">Uses the location and ad details from the first tab. Change one or more things and compare.</p>
+    <p class="hint" data-i18n="sc.hint">Uses the location and ad details from the first tab. Change one or more things and compare.</p>
     <div class="grid2">
-      <label>New emsal<input id="sc-emsal" type="number" step="0.05" min="0" placeholder="no change"></label>
-      <label>New imar<select id="sc-imar"><option value="">No change</option></select></label>
-      <label>Add a new facility<select id="sc-kind"><option value="">None</option><option value="transit">Metro / transit station</option><option value="park">Park</option><option value="school">School</option><option value="hospital">Hospital</option></select></label>
-      <label>Facility location<button id="btn-pick" type="button">Pick on map</button></label>
+      <label><span data-i18n="sc.emsal">New emsal</span><input id="sc-emsal" type="number" step="0.05" min="0" placeholder="no change" data-i18n-ph="ph.nochange"></label>
+      <label><span data-i18n="sc.imar">New imar</span><select id="sc-imar"><option value="" data-i18n="opt.nochange">No change</option></select></label>
+      <label><span data-i18n="sc.add">Add a new facility</span><select id="sc-kind"><option value="" data-i18n="opt.none">None</option><option value="transit" data-i18n="opt.transit">Metro / transit station</option><option value="park" data-i18n="opt.park">Park</option><option value="school" data-i18n="opt.school">School</option><option value="hospital" data-i18n="opt.hospital">Hospital</option></select></label>
+      <label><span data-i18n="sc.loc">Facility location</span><button id="btn-pick" type="button" data-i18n="btn.pick">Pick on map</button></label>
     </div>
-    <p id="sc-poi" class="hint">No facility location selected.</p>
-    <button id="btn-scenario" class="primary">Run scenario</button>
+    <p id="sc-poi" class="hint" data-i18n="sc.nopoi">No facility location selected.</p>
+    <button id="btn-scenario" class="primary" data-i18n="btn.scenario">Run scenario</button>
     <div id="sc-result" class="card" hidden></div>
   </section>
 
   <div class="downloads">
-    <b>Download:</b>
-    <a href="/api/download/valuation.csv">Valuation results (CSV)</a>
-    <a href="/api/download/value_map.tif">Value map (GeoTIFF)</a>
-    <a href="/api/download/value_map.png">Value map (PNG)</a>
+    <b data-i18n="dl.title">Download:</b>
+    <a href="/api/download/valuation.csv" data-i18n="dl.csv">Valuation results (CSV)</a>
+    <a href="/api/download/value_map.tif" data-i18n="dl.tif">Value map (GeoTIFF)</a>
+    <a href="/api/download/value_map.png" data-i18n="dl.png">Value map (PNG)</a>
   </div>
 </aside>
 <div id="mapwrap">

@@ -10,6 +10,8 @@ h1{font-size:17px;margin:0 0 2px;font-weight:650;letter-spacing:.1px}
 nav{display:flex;gap:4px}
 nav a{color:#dbe5ec;text-decoration:none;padding:6px 12px;border-radius:6px;font-weight:550}
 nav a.on,nav a:hover{background:#fff;color:var(--ink)}
+#lang{margin-left:8px;background:transparent;color:#dbe5ec;border:1px solid #5b6b78;padding:5px 11px;font-size:13px}
+#lang:hover{background:#fff;color:var(--ink)}
 .demo{background:#b3261e;color:#fff;text-align:center;padding:5px 10px;font-weight:650;font-size:13px}
 .note{background:#fff7dd;border-bottom:1px solid #ecd98f;padding:5px 16px;font-size:12.5px}
 .ver{color:var(--mut);float:right;margin-left:12px}

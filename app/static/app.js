@@ -116,6 +116,7 @@ async function runSearch() {
   for (const [k, id] of [['budget', 's-budget'], ['imar', 's-imar'], ['min_area', 's-min'], ['max_area', 's-max'], ['vclass', 's-class']])
     if ($(id).value) q.set(k, $(id).value);
   const d = await loadListings('?' + q);
+  $('s-download').href = '/api/listings.csv?' + q; $('s-download').hidden = d.count === 0;
   $('s-count').textContent = `${d.count} listing(s) match — sorted by best value (most below the predicted value first).`;
   $('s-list').innerHTML = '';
   d.listings.slice(0, 40).forEach(l => {
@@ -154,7 +155,7 @@ function showTab(name) {
 document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
 $('btn-predict').onclick = () => { if ($('lat').value) setPoint($('lat').value, $('lon').value); runPredict(); };
 $('btn-search').onclick = runSearch;
-$('btn-reset').onclick = () => { ['s-budget', 's-imar', 's-min', 's-max', 's-class'].forEach(i => $(i).value = ''); $('s-list').innerHTML = ''; $('s-count').textContent = ''; loadListings(); };
+$('btn-reset').onclick = () => { ['s-budget', 's-imar', 's-min', 's-max', 's-class'].forEach(i => $(i).value = ''); $('s-list').innerHTML = ''; $('s-count').textContent = ''; $('s-download').hidden = true; loadListings(); };
 $('btn-pick').onclick = () => { picking = true; $('btn-pick').classList.add('armed'); $('btn-pick').textContent = 'Click the map…'; };
 $('btn-scenario').onclick = runScenario;
 init();

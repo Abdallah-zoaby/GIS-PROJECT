@@ -132,10 +132,13 @@ def meta():
                     "n": int(len(d)), "v": S["model"]["version"]})
 
 
-@app.route("/api/listings")
-def listings():
+LISTING_COLS = ["pid", "ilan_tarihi", "latitude", "longitude", "imar_durumu", "tapu_durumu", "area_m2", "emsal",
+                "gabari", "fiyat_tl", "unit_tl_m2", "pred_tl_m2", "diff_pct", "value_class"]
+
+
+def _filtered_listings(a):
+    """Listings filtered by imar, value class, budget and area - best value first."""
     v = S["valuation"]
-    a = request.args
     if a.get("imar"):
         v = v[v["imar_durumu"].astype(str) == a["imar"]]
     if a.get("vclass"):
@@ -144,11 +147,21 @@ def listings():
         x = _f(a.get(key))
         if x is not None:
             v = v[getattr(v[col], op)(x)]
-    v = v.sort_values("diff_pct")                       # best value first
-    cols = ["pid", "ilan_tarihi", "latitude", "longitude", "imar_durumu", "tapu_durumu", "area_m2", "emsal",
-            "gabari", "fiyat_tl", "unit_tl_m2", "pred_tl_m2", "diff_pct", "value_class"]
-    rec = json.loads(v[cols].round(6).to_json(orient="records"))
+    return v.sort_values("diff_pct")[LISTING_COLS]
+
+
+@app.route("/api/listings")
+def listings():
+    rec = json.loads(_filtered_listings(request.args).round(6).to_json(orient="records"))
     return jsonify({"count": len(rec), "listings": rec})
+
+
+@app.route("/api/listings.csv")
+def listings_csv():
+    """The current search result as a CSV download (same filters as /api/listings)."""
+    csv = _filtered_listings(request.args).round(2).to_csv(index=False)
+    return send_file(io.BytesIO(csv.encode("utf-8-sig")), mimetype="text/csv", as_attachment=True,
+                     download_name="search_results.csv")
 
 
 @app.route("/api/predict", methods=["POST"])

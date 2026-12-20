@@ -21,6 +21,10 @@ print("predict:", r["pred_tl_m2"], r["value_class"], r["diff_pct"])
 r = c.post("/api/scenario", json={"lat": lat, "lon": lon, "new_emsal": 2.0,
                                   "new_poi": {"kind": "transit", "lat": lat + 0.002, "lon": lon}}).get_json()
 print("scenario:", r)
+csv = c.get("/api/listings.csv?imar=Tarla&budget=3000000")
+lines = csv.get_data(as_text=True).strip().splitlines()
+assert csv.status_code == 200 and lines[0].lstrip("\ufeff").startswith("pid,") and len(lines) > 1
+assert len(lines) - 1 == c.get("/api/listings?imar=Tarla&budget=3000000").get_json()["count"]
 assert c.post("/api/predict", json={"lat": 0, "lon": 0}).status_code == 400
 sea = c.post("/api/predict", json={"lat": 41.04, "lon": 28.30})            # Sea of Marmara
 print("sea:", sea.status_code, sea.get_json())
